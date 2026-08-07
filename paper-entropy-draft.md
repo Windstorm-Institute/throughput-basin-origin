@@ -159,12 +159,12 @@ The origin of the approximately 4-bit throughput in AI language models is data-d
 
 ## References
 
-1. Whitmer, G.L., III. The Fons Constraint: Information-Theoretic Convergence on Encoding Depth in Self-Replicating Systems. *Zenodo* **2026**. DOI: 10.5281/zenodo.19274048
-2. Whitmer, G.L., III. The Receiver-Limited Floor: Rate-Distortion Bounds on Serial Decoding Throughput. *Zenodo* **2026**. DOI: 10.5281/zenodo.19322973
-3. Whitmer, G.L., III. The Throughput Basin: Cross-Substrate Convergence and Decomposition of Serial Decoding Throughput. *Zenodo* **2026**. DOI: 10.5281/zenodo.19323194
-4. Whitmer, G.L., III. The Serial Decoding Basin: Five Experiments on Convergence, Thermodynamic Anchoring, and Receiver-Limited Geometry. *Zenodo* **2026**. DOI: 10.5281/zenodo.19323423
-5. Whitmer, G.L., III. The Dissipative Decoder: Thermodynamic Cost Bounds on the Serial Decoding Throughput Basin. *Zenodo* **2026**. DOI: 10.5281/zenodo.19433048
-6. Whitmer, G.L., III. The Inherited Constraint: Biological Throughput Limits Shape the Information Structure of Human Language and AI. *Zenodo* **2026**. DOI: 10.5281/zenodo.19432911
+1. Whitmer, G.L., III. The Fons Constraint: Information-Theoretic Convergence on Encoding Depth in Self-Replicating Systems. *Zenodo* **2026**. DOI: 10.5281/zenodo.19274047
+2. Whitmer, G.L., III. The Receiver-Limited Floor: Rate-Distortion Bounds on Serial Decoding Throughput. *Zenodo* **2026**. DOI: 10.5281/zenodo.19322972
+3. Whitmer, G.L., III. The Throughput Basin: Cross-Substrate Convergence and Decomposition of Serial Decoding Throughput. *Zenodo* **2026**. DOI: 10.5281/zenodo.19323193
+4. Whitmer, G.L., III. The Serial Decoding Basin: Five Experiments on Convergence, Thermodynamic Anchoring, and Receiver-Limited Geometry. *Zenodo* **2026**. DOI: 10.5281/zenodo.19323422
+5. Whitmer, G.L., III. The Dissipative Decoder: Thermodynamic Cost Bounds on the Serial Decoding Throughput Basin. *Zenodo* **2026**. DOI: 10.5281/zenodo.19432785
+6. Whitmer, G.L., III. The Inherited Constraint: Biological Throughput Limits Shape the Information Structure of Human Language and AI. *Zenodo* **2026**. DOI: 10.5281/zenodo.19432910
 7. Shannon, C.E. A Mathematical Theory of Communication. *Bell Syst. Tech. J.* **1948**, *27*, 379--423. DOI: 10.1002/j.1538-7305.1948.tb01338.x
 8. Landauer, R. Irreversibility and Heat Generation in the Computing Process. *IBM J. Res. Dev.* **1961**, *5*, 183--191. DOI: 10.1147/rd.53.0183
 9. Whitmer, G.L., III. Throughput Basin Origin: Experiment Code and Data. *GitHub* **2026**. Available online: https://github.com/Windstorm-Labs/throughput-basin-origin (accessed 12 April 2026).

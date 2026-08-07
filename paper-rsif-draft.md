@@ -173,17 +173,17 @@ This paper was developed through adversarial review by six frontier AI models. A
 
 ## References
 
-[1] Whitmer GL III. The Fons Constraint: Information-Theoretic Convergence on Encoding Depth in Self-Replicating Systems. Zenodo. 2026. DOI: 10.5281/zenodo.19274048
+[1] Whitmer GL III. The Fons Constraint: Information-Theoretic Convergence on Encoding Depth in Self-Replicating Systems. Zenodo. 2026. DOI: 10.5281/zenodo.19274047
 
-[2] Whitmer GL III. The Receiver-Limited Floor: Rate-Distortion Bounds on Serial Decoding Throughput. Zenodo. 2026. DOI: 10.5281/zenodo.19322973
+[2] Whitmer GL III. The Receiver-Limited Floor: Rate-Distortion Bounds on Serial Decoding Throughput. Zenodo. 2026. DOI: 10.5281/zenodo.19322972
 
-[3] Whitmer GL III. The Throughput Basin: Cross-Substrate Convergence and Decomposition of Serial Decoding Throughput. Zenodo. 2026. DOI: 10.5281/zenodo.19323194
+[3] Whitmer GL III. The Throughput Basin: Cross-Substrate Convergence and Decomposition of Serial Decoding Throughput. Zenodo. 2026. DOI: 10.5281/zenodo.19323193
 
-[4] Whitmer GL III. The Serial Decoding Basin: Five Experiments on Convergence, Thermodynamic Anchoring, and Receiver-Limited Geometry. Zenodo. 2026. DOI: 10.5281/zenodo.19323423
+[4] Whitmer GL III. The Serial Decoding Basin: Five Experiments on Convergence, Thermodynamic Anchoring, and Receiver-Limited Geometry. Zenodo. 2026. DOI: 10.5281/zenodo.19323422
 
-[5] Whitmer GL III. The Dissipative Decoder: Thermodynamic Cost Bounds on the Serial Decoding Throughput Basin. Zenodo. 2026. DOI: 10.5281/zenodo.19433048
+[5] Whitmer GL III. The Dissipative Decoder: Thermodynamic Cost Bounds on the Serial Decoding Throughput Basin. Zenodo. 2026. DOI: 10.5281/zenodo.19432785
 
-[6] Whitmer GL III. The Inherited Constraint: Biological Throughput Limits Shape the Information Structure of Human Language and AI. Zenodo. 2026. DOI: 10.5281/zenodo.19432911
+[6] Whitmer GL III. The Inherited Constraint: Biological Throughput Limits Shape the Information Structure of Human Language and AI. Zenodo. 2026. DOI: 10.5281/zenodo.19432910
 
 [7] Shannon CE. A Mathematical Theory of Communication. Bell Syst Tech J. 1948;27:379-423. DOI: 10.1002/j.1538-7305.1948.tb01338.x
 
