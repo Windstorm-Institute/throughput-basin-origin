@@ -28,20 +28,22 @@ from transformers import (
     BitsAndBytesConfig,
 )
 
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-6 folder
+
 # Setup logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('/home/user1-gpu/agi-extensions/exp-6/exp6.log'),
+        logging.FileHandler(EXP_DIR / 'exp6.log'),
         logging.StreamHandler(sys.stdout)
     ]
 )
 logger = logging.getLogger(__name__)
 
 # Constants
-RESULTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-6/results')
-PLOTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-6/plots')
+RESULTS_DIR = EXP_DIR / 'results'
+PLOTS_DIR = EXP_DIR / 'plots'
 RESULTS_DIR.mkdir(exist_ok=True, parents=True)
 PLOTS_DIR.mkdir(exist_ok=True, parents=True)
 
@@ -667,7 +669,7 @@ def generate_roadmap(df):
     roadmap.append("")
 
     # Write to file
-    output_file = Path('/home/user1-gpu/agi-extensions/exp-6/THERMODYNAMIC_ROADMAP.md')
+    output_file = EXP_DIR / 'THERMODYNAMIC_ROADMAP.md'
     with open(output_file, 'w') as f:
         f.write('\n'.join(roadmap))
 

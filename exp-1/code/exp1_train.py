@@ -28,19 +28,21 @@ from transformers import (
 )
 from datasets import Dataset
 
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-1 folder
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('/home/user1-gpu/agi-extensions/exp-1/exp1_train.log'),
+        logging.FileHandler(EXP_DIR / 'exp1_train.log'),
         logging.StreamHandler(sys.stdout)
     ]
 )
 logger = logging.getLogger(__name__)
 
-CORPUS_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/corpora')
-TOKENIZER_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/tokenizers')
-MODEL_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/models')
+CORPUS_DIR = EXP_DIR / 'corpora'
+TOKENIZER_DIR = EXP_DIR / 'tokenizers'
+MODEL_DIR = EXP_DIR / 'models'
 
 TOKENIZER_DIR.mkdir(exist_ok=True, parents=True)
 MODEL_DIR.mkdir(exist_ok=True, parents=True)

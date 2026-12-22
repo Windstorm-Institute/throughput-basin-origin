@@ -12,13 +12,15 @@ from collections import defaultdict, Counter
 from typing import List, Tuple
 import pandas as pd
 
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-1 folder
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
 
-CORPUS_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/corpora')
+CORPUS_DIR = EXP_DIR / 'corpora'
 CORPUS_DIR.mkdir(exist_ok=True, parents=True)
 
 CORPUS_SIZE = 100_000_000  # 100M tokens per corpus
@@ -357,7 +359,7 @@ def generate_all_corpora():
 
     # Save entropy measurements
     df_entropy = pd.DataFrame(entropies)
-    entropy_file = Path('/home/user1-gpu/agi-extensions/exp-1/results/corpus_entropy.csv')
+    entropy_file = EXP_DIR / 'results' / 'corpus_entropy.csv'
     entropy_file.parent.mkdir(exist_ok=True, parents=True)
     df_entropy.to_csv(entropy_file, index=False)
     logger.info(f"Saved entropy measurements to {entropy_file}")

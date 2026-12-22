@@ -7,8 +7,9 @@ import pandas as pd
 from pathlib import Path
 import numpy as np
 
-RESULTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-3/results')
-EXP_DIR = Path('/home/user1-gpu/agi-extensions/exp-3')
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-3 folder
+
+RESULTS_DIR = EXP_DIR / 'results'
 
 def generate_summary():
     """Generate comprehensive summary document"""

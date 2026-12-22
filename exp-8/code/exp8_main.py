@@ -8,7 +8,9 @@ from PIL import Image
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-ROOT = Path("/home/user1-gpu/agi-extensions/exp-8")
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-8 folder
+
+ROOT = EXP_DIR
 RES = ROOT / "results"; PLT = ROOT / "plots"
 RES.mkdir(exist_ok=True, parents=True); PLT.mkdir(exist_ok=True, parents=True)
 

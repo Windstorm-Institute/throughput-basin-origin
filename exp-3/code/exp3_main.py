@@ -26,6 +26,8 @@ from datetime import datetime
 from scipy import stats
 from datasets import load_dataset
 
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-3 folder
+
 # Transformers
 from transformers import (
     AutoModelForCausalLM,
@@ -39,15 +41,15 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('/home/user1-gpu/agi-extensions/exp-3/exp3.log'),
+        logging.FileHandler(EXP_DIR / 'exp3.log'),
         logging.StreamHandler(sys.stdout)
     ]
 )
 logger = logging.getLogger(__name__)
 
 # Constants
-RESULTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-3/results')
-PLOTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-3/plots')
+RESULTS_DIR = EXP_DIR / 'results'
+PLOTS_DIR = EXP_DIR / 'plots'
 RESULTS_DIR.mkdir(exist_ok=True, parents=True)
 PLOTS_DIR.mkdir(exist_ok=True, parents=True)
 

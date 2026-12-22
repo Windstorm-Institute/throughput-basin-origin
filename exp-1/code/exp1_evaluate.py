@@ -19,20 +19,22 @@ from typing import Dict, List, Tuple
 from transformers import GPT2LMHeadModel, PreTrainedTokenizerFast, AutoTokenizer
 from datasets import load_dataset
 
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-1 folder
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('/home/user1-gpu/agi-extensions/exp-1/exp1_eval.log'),
+        logging.FileHandler(EXP_DIR / 'exp1_eval.log'),
         logging.StreamHandler(sys.stdout)
     ]
 )
 logger = logging.getLogger(__name__)
 
-CORPUS_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/corpora')
-MODEL_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/models')
-RESULTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/results')
-PLOTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-1/plots')
+CORPUS_DIR = EXP_DIR / 'corpora'
+MODEL_DIR = EXP_DIR / 'models'
+RESULTS_DIR = EXP_DIR / 'results'
+PLOTS_DIR = EXP_DIR / 'plots'
 
 RESULTS_DIR.mkdir(exist_ok=True, parents=True)
 PLOTS_DIR.mkdir(exist_ok=True, parents=True)

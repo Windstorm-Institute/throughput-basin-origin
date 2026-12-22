@@ -31,20 +31,22 @@ from transformers import (
     BitsAndBytesConfig,
 )
 
+EXP_DIR = Path(__file__).resolve().parents[1]  # the exp-2 folder
+
 # Setup logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('/home/user1-gpu/agi-extensions/exp-2/exp2.log'),
+        logging.FileHandler(EXP_DIR / 'exp2.log'),
         logging.StreamHandler(sys.stdout)
     ]
 )
 logger = logging.getLogger(__name__)
 
 # Constants
-RESULTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-2/results')
-PLOTS_DIR = Path('/home/user1-gpu/agi-extensions/exp-2/plots')
+RESULTS_DIR = EXP_DIR / 'results'
+PLOTS_DIR = EXP_DIR / 'plots'
 RESULTS_DIR.mkdir(exist_ok=True, parents=True)
 PLOTS_DIR.mkdir(exist_ok=True, parents=True)
 
