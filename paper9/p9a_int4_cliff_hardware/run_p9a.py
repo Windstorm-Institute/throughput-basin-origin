@@ -21,11 +21,15 @@ If the cliff disappears → it's a software artifact.
 Pure CPU. No GPU needed. No neural network training.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, time, math, csv, json, subprocess
 import numpy as np
 
-OUTDIR = "/home/user1-gpu/agi-extensions/paper9/p9a_int4_cliff_hardware"
-REPO = "/home/user1-gpu/agi-extensions"
+OUTDIR = f"{_REPO}/paper9/p9a_int4_cliff_hardware"
+REPO = _REPO
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")

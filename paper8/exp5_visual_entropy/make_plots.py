@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Generate plots for exp5 visual entropy measurement."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import pandas as pd
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = "/home/user1-gpu/agi-extensions/paper8/exp5_visual_entropy"
+ROOT = f"{_REPO}/paper8/exp5_visual_entropy"
 df = pd.read_csv(f"{ROOT}/results/visual_entropy.csv")
 
 # ---- Plot 1: visual_entropy_comparison.png ----

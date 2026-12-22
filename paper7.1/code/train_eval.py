@@ -5,6 +5,11 @@ Mirrors exp-1 architecture exactly: GPT-2 (768/12/12), BPE vocab 8192,
 50k steps, batch 32, lr 3e-4. Adds: per-seed training, learning curves
 logged every 100 steps, BPSS* and structural-bonus computation.
 """
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, json, math, time, random
 from pathlib import Path
 from collections import Counter
@@ -18,7 +23,7 @@ from transformers import (GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast,
                           TrainerCallback)
 from datasets import Dataset
 
-ROOT = Path("/home/user1-gpu/agi-extensions/paper7.1")
+ROOT = Path(f"{_REPO}/paper7.1")
 COR  = ROOT / "corpora"
 MOD  = ROOT / "models"
 RES  = ROOT / "results"
@@ -32,7 +37,7 @@ LR    = 3e-4
 WARM  = 1000
 STEPS = 10000  # reduced from 50k — synthetic data plateaus quickly; cross-validated below
 
-EXP1_SYN8 = Path("/home/user1-gpu/agi-extensions/exp-1/corpora/syn8.txt")
+EXP1_SYN8 = Path(f"{_REPO}/exp-1/corpora/syn8.txt")
 
 def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 
@@ -159,7 +164,7 @@ def main():
             time.sleep(5)
 
     # Add exp-1 SYN-8 (single seed) as reference
-    syn8_final = Path("/home/user1-gpu/agi-extensions/exp-1/models/syn8/final")
+    syn8_final = Path(f"{_REPO}/exp-1/models/syn8/final")
     if syn8_final.exists():
         finals[("syn8", 42)] = syn8_final
         runs.append(("syn8", EXP1_SYN8))

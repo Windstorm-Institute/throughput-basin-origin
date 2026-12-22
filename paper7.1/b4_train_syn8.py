@@ -7,6 +7,11 @@ Mirrors exp-1/code/exp1_train.py hyperparameters. Re-uses the exp-1 SYN-8
 tokenizer (already saved). Trains from scratch to MAX_STEPS per seed.
 Saves learning curves to CSV.
 """
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, math, time, json, csv
 from pathlib import Path
 from datetime import datetime
@@ -19,7 +24,7 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
-ROOT = Path('/home/user1-gpu/agi-extensions')
+ROOT = Path(_REPO)
 CORPUS_DIR = ROOT / 'exp-1' / 'corpora'
 TOK_DIR = ROOT / 'exp-1' / 'tokenizers' / 'syn8'
 OUT = ROOT / 'paper7.1'

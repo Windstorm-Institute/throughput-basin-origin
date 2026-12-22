@@ -11,6 +11,12 @@ Exp 5: PCFG depth sweep fixed (Paper 7) — ~4 GB VRAM
 Exp 6: Lloyd-Max INT3 end-to-end (Paper 9) — ~4 GB VRAM
 """
 
+from pathlib import Path as _Path
+from sysconfig import get_paths as _get_paths
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+_SITE = _get_paths()["purelib"]
+
 import os, sys, time, math, csv, subprocess, traceback, gzip
 import numpy as np
 import torch
@@ -20,11 +26,11 @@ from torch.cuda.amp import autocast
 # Load the NF4 CUDA library
 try:
     import ctypes
-    ctypes.CDLL('/home/user1-gpu/miniconda3/envs/qwen/lib/python3.13/site-packages/nvidia/cu13/lib/libnvJitLink.so.13')
+    ctypes.CDLL(_SITE + "/nvidia/cu13/lib/libnvJitLink.so.13")
 except: pass
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments/decisive_round"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments/decisive_round"
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")

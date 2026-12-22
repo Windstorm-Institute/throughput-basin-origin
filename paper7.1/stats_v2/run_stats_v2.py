@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Paper 7.1 stats v2: bootstrap CIs, TOST, mixed-effects, power, multi-comp corrections."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, json, math
 import numpy as np
 import pandas as pd
@@ -12,7 +17,7 @@ from statsmodels.stats.weightstats import ttost_ind
 from statsmodels.stats.power import TTestIndPower
 from statsmodels.stats.multitest import multipletests
 
-ROOT = "/home/user1-gpu/agi-extensions"
+ROOT = _REPO
 OUT  = f"{ROOT}/paper7.1/stats_v2"
 os.makedirs(OUT, exist_ok=True)
 RNG = np.random.default_rng(20260409)

@@ -9,6 +9,10 @@ Round 3 Remaining Experiments:
 All auto-commit and push. Designed for unattended overnight execution.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, subprocess, traceback
 import numpy as np
 import torch
@@ -17,8 +21,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast, GradScaler
 from torch.utils.data import Dataset, DataLoader
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments"
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")

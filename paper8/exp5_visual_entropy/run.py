@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Paper 8 exp 5: visual source entropy via multiple estimators. CPU only."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, time, gzip, zlib, io, csv, math
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 
-ROOT = "/home/user1-gpu/agi-extensions/paper8/exp5_visual_entropy"
+ROOT = f"{_REPO}/paper8/exp5_visual_entropy"
 RES = f"{ROOT}/results"
 PLT = f"{ROOT}/plots"
 os.makedirs(RES, exist_ok=True); os.makedirs(PLT, exist_ok=True)

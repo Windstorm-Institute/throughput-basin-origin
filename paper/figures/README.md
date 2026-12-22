@@ -27,6 +27,6 @@ Defined at the top of `scripts/generate_paper7_figures.py`:
 
 ## Reproduction
 ```
-cd /home/user1-gpu/agi-extensions/paper/figures
+cd paper/figures
 python ../../scripts/generate_paper7_figures.py
 ```

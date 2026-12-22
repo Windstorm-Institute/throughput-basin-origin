@@ -8,6 +8,10 @@ Exp 4: Real MAESTRO piano audio throughput (Paper 8)
 Exp 5: PCFG depth sweep with fixed GPT-2 tokenizer (Paper 7)
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, subprocess, traceback, json, struct
 import numpy as np
 import torch
@@ -16,8 +20,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast, GradScaler
 from torch.utils.data import Dataset, DataLoader
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments/decisive_round"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments/decisive_round"
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -423,7 +427,7 @@ def exp4_maestro_audio():
         log(f"      {name}: entropy={avg_entropy:.4f} bits/frame, {total_frames} frames")
 
     # --- Try real speech from LJ Speech if available ---
-    lj_path = "/home/user1-gpu/LJSpeech-1.1/wavs"
+    lj_path = str(_Path.home() / "LJSpeech-1.1/wavs")
     if os.path.exists(lj_path):
         log("    wav2vec2 on LJ Speech (real speech)...")
         import scipy.io.wavfile as wavfile

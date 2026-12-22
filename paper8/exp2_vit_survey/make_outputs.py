@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Generate plots and REPORT.md from vit_survey.csv."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, math
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = "/home/user1-gpu/agi-extensions/paper8/exp2_vit_survey"
+BASE = f"{_REPO}/paper8/exp2_vit_survey"
 CSV = f"{BASE}/results/vit_survey.csv"
 PLOTS = f"{BASE}/plots"
 REPORT = f"{BASE}/results/REPORT.md"

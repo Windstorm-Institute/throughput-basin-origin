@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Paper 8 exp 2: ViT classification throughput survey on CIFAR-100 (Option B)."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, time, math, csv, subprocess, traceback
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
-BASE = "/home/user1-gpu/agi-extensions/paper8/exp2_vit_survey"
+BASE = f"{_REPO}/paper8/exp2_vit_survey"
 RESULTS = f"{BASE}/results"
 PLOTS = f"{BASE}/plots"
 CSV_PATH = f"{RESULTS}/vit_survey.csv"

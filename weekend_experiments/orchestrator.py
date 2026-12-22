@@ -15,6 +15,10 @@ Each experiment is a self-contained function that:
 Designed to run unattended from Saturday night to Monday morning.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, json, subprocess, traceback
 import numpy as np
 import torch
@@ -25,8 +29,8 @@ from torch.utils.data import Dataset, DataLoader
 from multiprocessing import Process
 import threading
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments"
 
 def log(msg, logfile=f"{BASE}/orchestrator.log"):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")

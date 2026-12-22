@@ -13,6 +13,12 @@ Experiments:
   R4: Structural bonus with error bars — 3 seeds × 4 quant methods (Paper 9)
 """
 
+from pathlib import Path as _Path
+from sysconfig import get_paths as _get_paths
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+_SITE = _get_paths()["purelib"]
+
 import os, sys, time, math, csv, subprocess, traceback, json, gc, signal
 import numpy as np
 import torch
@@ -21,7 +27,7 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 from torch.cuda.amp import autocast, GradScaler
 
-REPO = "/home/user1-gpu/agi-extensions"
+REPO = _REPO
 BASE = f"{REPO}/weekend_experiments/robust_round"
 os.makedirs(BASE, exist_ok=True)
 
@@ -798,7 +804,7 @@ def r4_structural_bonus():
                     try:
                         from transformers import BitsAndBytesConfig
                         import ctypes
-                        ctypes.CDLL("/home/user1-gpu/miniconda3/envs/qwen/lib/python3.13/site-packages/nvidia/cu13/lib/libnvJitLink.so.13")
+                        ctypes.CDLL(_SITE + "/nvidia/cu13/lib/libnvJitLink.so.13")
                         bnb_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                         bnb_4bit_compute_dtype=torch.float16)
                         model = AutoModelForCausalLM.from_pretrained(model_name, quantization_config=bnb_config)

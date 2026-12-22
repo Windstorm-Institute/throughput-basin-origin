@@ -5,22 +5,28 @@ Fix the two failed experiments:
 2. P9-F1: NF4 end-to-end BPT (fix LD_LIBRARY_PATH for bitsandbytes)
 """
 
+from pathlib import Path as _Path
+from sysconfig import get_paths as _get_paths
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+_SITE = _get_paths()["purelib"]
+
 import os, sys, time, math, csv, subprocess, traceback
 import numpy as np
-os.environ['LD_LIBRARY_PATH'] = '/home/user1-gpu/miniconda3/envs/qwen/lib/python3.13/site-packages/nvidia/cu13/lib:' + os.environ.get('LD_LIBRARY_PATH', '')
+os.environ['LD_LIBRARY_PATH'] = _SITE + "/nvidia/cu13/lib:" + os.environ.get('LD_LIBRARY_PATH', '')
 
 # Must set LD_LIBRARY_PATH before importing torch in some cases
 # But since python is already running, we need ctypes approach
 import ctypes
 try:
-    ctypes.CDLL('/home/user1-gpu/miniconda3/envs/qwen/lib/python3.13/site-packages/nvidia/cu13/lib/libnvJitLink.so.13')
+    ctypes.CDLL(_SITE + "/nvidia/cu13/lib/libnvJitLink.so.13")
 except: pass
 
 import torch
 import torch.nn.functional as F
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments/final_round"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments/final_round"
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")

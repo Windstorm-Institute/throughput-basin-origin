@@ -14,6 +14,10 @@ The goal is to measure f(visual_structure) — how many bits per pixel
 does spatial hierarchy contribute to a model's predictive power.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, time, math, csv, json, subprocess
 import numpy as np
 import torch
@@ -22,8 +26,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast, GradScaler
 from torch.utils.data import Dataset, DataLoader
 
-OUTDIR = "/home/user1-gpu/agi-extensions/paper8/p8a_v2_visual_cascade"
-REPO = "/home/user1-gpu/agi-extensions"
+OUTDIR = f"{_REPO}/paper8/p8a_v2_visual_cascade"
+REPO = _REPO
 SEEDS = [42, 137]
 
 # Higher-res config

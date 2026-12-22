@@ -7,6 +7,10 @@ Saves results incrementally. Git commits when done.
 Designed to run unattended via nohup.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, time, math, json, csv, subprocess
 import numpy as np
 import torch
@@ -14,8 +18,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.cuda.amp import autocast, GradScaler
 
-OUTDIR = "/home/user1-gpu/agi-extensions/paper7.1/r5_scale"
-REPO = "/home/user1-gpu/agi-extensions"
+OUTDIR = f"{_REPO}/paper7.1/r5_scale"
+REPO = _REPO
 SEEDS = [42, 137]
 VOCAB_SIZE = 8192
 SEQ_LEN = 512  # conservative for VRAM
@@ -41,8 +45,8 @@ def generate_syn8():
 
     # Check existing locations
     for p in [
-        "/home/user1-gpu/agi-extensions/paper7.1/corpora/syn8.bin",
-        "/home/user1-gpu/agi-extensions/exp-1/corpora/syn8.txt",
+        f"{_REPO}/paper7.1/corpora/syn8.bin",
+        f"{_REPO}/exp-1/corpora/syn8.txt",
     ]:
         if os.path.exists(p) and os.path.getsize(p) > 10_000_000:
             log(f"Found existing SYN-8: {p}")
@@ -70,7 +74,7 @@ def build_tokenizer(corpus_path):
         return PreTrainedTokenizerFast(tokenizer_file=f"{tok_path}/tokenizer.json")
 
     # Check if exp-1 tokenizer exists
-    for p in ["/home/user1-gpu/agi-extensions/paper7.1/tokenizers/syn8"]:
+    for p in [f"{_REPO}/paper7.1/tokenizers/syn8"]:
         tok_json = os.path.join(p, "tokenizer.json")
         if os.path.exists(tok_json):
             log(f"Found existing tokenizer: {tok_json}")

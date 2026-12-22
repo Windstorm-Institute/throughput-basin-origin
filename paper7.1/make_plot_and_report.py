@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Generate b4 learning curve plot and OVERNIGHT_REPORT.md from CSVs."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, math, csv
 from pathlib import Path
 import numpy as np
@@ -8,7 +13,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-OUT = Path('/home/user1-gpu/agi-extensions/paper7.1')
+OUT = Path(f"{_REPO}/paper7.1")
 
 def plot_b4():
     csv_path = OUT/'b4_learning_curves.csv'
@@ -140,7 +145,7 @@ def main():
 
     R("## Reproduction commands\n")
     R("```bash")
-    R("cd /home/user1-gpu/agi-extensions/paper7.1")
+    R("cd paper7.1")
     R("# B1 unified eval (~30s)")
     R("python3 b1_unified_eval.py")
     R("# B4 learning curves (~3.5h, 2 seeds, 40K steps)")

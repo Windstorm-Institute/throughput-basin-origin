@@ -3,14 +3,19 @@
 Exp 4 Fixed: Audio throughput using wav2vec2 in FP32 (FP16 caused NaN).
 Also uses LJ Speech real audio and mel-spectrogram based throughput.
 """
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, subprocess, traceback
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments/decisive_round"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments/decisive_round"
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -158,7 +163,7 @@ def main():
         log(f"      {name}: mel entropy={avg_entropy:.4f} bits/frame ({mel.size(2)} frames)")
 
     # --- LJ Speech (real speech) ---
-    lj_path = "/home/user1-gpu/LJSpeech-1.1/wavs"
+    lj_path = str(_Path.home() / "LJSpeech-1.1/wavs")
     if os.path.exists(lj_path):
         log("  === LJ Speech (real audio) ===")
         import scipy.io.wavfile as wavfile

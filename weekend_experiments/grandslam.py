@@ -23,6 +23,12 @@ EXPERIMENTS:
        every p-value, formatted for a Nature supplementary.
 """
 
+from pathlib import Path as _Path
+from sysconfig import get_paths as _get_paths
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+_SITE = _get_paths()["purelib"]
+
 import os, sys, time, math, csv, subprocess, traceback, json, gc, copy
 import numpy as np
 import torch
@@ -31,7 +37,7 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 from collections import defaultdict
 
-REPO = "/home/user1-gpu/agi-extensions"
+REPO = _REPO
 BASE = f"{REPO}/weekend_experiments/grandslam"
 os.makedirs(BASE, exist_ok=True)
 
@@ -771,7 +777,7 @@ def gs3_structural_bonus_scale():
     # Also try NF4
     try:
         import ctypes
-        ctypes.CDLL("/home/user1-gpu/miniconda3/envs/qwen/lib/python3.13/site-packages/nvidia/cu13/lib/libnvJitLink.so.13")
+        ctypes.CDLL(_SITE + "/nvidia/cu13/lib/libnvJitLink.so.13")
         from transformers import BitsAndBytesConfig
         methods.append('BNB_NF4')
     except:

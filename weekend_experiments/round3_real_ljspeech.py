@@ -5,6 +5,10 @@ Replaces the synthetic audio with 13,100 real speech recordings.
 Uses scipy.io.wavfile to read wav files directly — no torchaudio codec needed.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, subprocess, traceback
 import numpy as np
 import torch
@@ -15,8 +19,8 @@ from torch.utils.data import Dataset, DataLoader
 from scipy.io import wavfile
 import librosa
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments"
 OUT = f"{BASE}/round3_real_ljspeech"
 LJ_DIR = "/tmp/ljspeech_manual/LJSpeech-1.1/wavs"
 

@@ -7,6 +7,10 @@ Track A (GPU, sequential): F1 → F2(P9) → F1(P8) → F2(P7) → F2(P8) → F3
 Track B (CPU, parallel): F2(P9) level allocation + F3(P9) Gemmini attempt
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, subprocess, traceback, threading, gzip
 import numpy as np
 import torch
@@ -15,8 +19,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast, GradScaler
 from torch.utils.data import Dataset, DataLoader
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments/final_round"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments/final_round"
 
 def log(msg):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")

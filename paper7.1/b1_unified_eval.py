@@ -24,6 +24,11 @@ Unified harness fixes both:
   - Report BPT, total_bits, total_tokens, total_source_chars, and
     BPSS* = total_bits / total_source_chars.
 """
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, json, csv, traceback
 from pathlib import Path
 from datetime import datetime
@@ -32,7 +37,7 @@ import numpy as np
 import torch
 from transformers import GPT2LMHeadModel, PreTrainedTokenizerFast
 
-ROOT = Path('/home/user1-gpu/agi-extensions')
+ROOT = Path(_REPO)
 CORPUS_DIR = ROOT / 'exp-1' / 'corpora'
 MODEL_DIR = ROOT / 'exp-1' / 'models'
 OUT = ROOT / 'paper7.1'

@@ -10,11 +10,16 @@ Strategy:
 - Output: whitespace-separated "xHH" tokens, sentences joined by "\\n"
   (matching exp-1 SYN-8 format exactly so the tokenizer is comparable).
 """
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, random, math
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path("/home/user1-gpu/agi-extensions/paper7.1")
+ROOT = Path(f"{_REPO}/paper7.1")
 COR = ROOT / "corpora"; COR.mkdir(exist_ok=True, parents=True)
 
 random.seed(0)

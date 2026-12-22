@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Plot R6 results and write report."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import json, math
 from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
 
-ROOT = Path("/home/user1-gpu/agi-extensions/paper7.1")
+ROOT = Path(f"{_REPO}/paper7.1")
 RES = ROOT / "results"
 
 NL_BASIN = 4.16   # natural-language reference (Paper 7)

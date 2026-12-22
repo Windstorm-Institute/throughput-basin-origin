@@ -11,6 +11,10 @@ Three seeds each, then evaluate ALL with CE/BPT on the held-out split.
 Question: does BPT depend on the loss function or only on the data?
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, math, json, time, random
 from pathlib import Path
 import numpy as np
@@ -23,7 +27,7 @@ from transformers import (
 )
 from datasets import load_dataset
 
-ROOT = Path("/home/user1-gpu/agi-extensions/paper7.1")
+ROOT = Path(f"{_REPO}/paper7.1")
 RES_DIR = ROOT / "results"; RES_DIR.mkdir(parents=True, exist_ok=True)
 CSV_PATH = RES_DIR / "r9_loss_function.csv"
 LOG_PATH = ROOT / "r9_run.log"
@@ -59,11 +63,11 @@ def set_seed(s):
 # ---------- Data prep ----------
 
 def load_syn8():
-    tok_path = "/home/user1-gpu/agi-extensions/exp-1/tokenizers/syn8"
+    tok_path = f"{_REPO}/exp-1/tokenizers/syn8"
     tok = PreTrainedTokenizerFast.from_pretrained(tok_path)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token or "[PAD]"
-    text = Path("/home/user1-gpu/agi-extensions/exp-1/corpora/syn8.txt").read_text()
+    text = Path(f"{_REPO}/exp-1/corpora/syn8.txt").read_text()
     n = len(text); split = int(n * 0.9)
     train_text, eval_text = text[:split], text[split:]
     return tok, train_text, eval_text

@@ -7,6 +7,10 @@ Waits for GPU to free up (R5 runs first), generates corpora on CPU while waiting
 Saves results incrementally. Git commits when done.
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[2])  # root of this repository
+
 import os, sys, time, math, csv, subprocess
 import numpy as np
 import torch
@@ -16,8 +20,8 @@ from torch.cuda.amp import autocast, GradScaler
 from collections import Counter
 from scipy.optimize import brentq
 
-OUTDIR = "/home/user1-gpu/agi-extensions/paper7.1/intermediate_entropy"
-REPO = "/home/user1-gpu/agi-extensions"
+OUTDIR = f"{_REPO}/paper7.1/intermediate_entropy"
+REPO = _REPO
 SEEDS = [42, 137]
 VOCAB_SIZE = 8192
 SEQ_LEN = 512

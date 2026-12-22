@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Generate publication-ready figures for Paper 7. CPU-only, no torch."""
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os
 import numpy as np
 import pandas as pd
@@ -7,7 +12,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 
-ROOT = "/home/user1-gpu/agi-extensions"
+ROOT = _REPO
 OUT = f"{ROOT}/paper/figures"
 os.makedirs(OUT, exist_ok=True)
 
@@ -364,7 +369,7 @@ def write_readme(used_boot):
         "",
         "## Reproduction",
         "```",
-        "cd /home/user1-gpu/agi-extensions/paper/figures",
+        "cd paper/figures",
         "python ../../scripts/generate_paper7_figures.py",
         "```",
     ]

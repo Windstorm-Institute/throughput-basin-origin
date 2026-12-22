@@ -14,6 +14,11 @@ Protocol:
   - Runs each model; catches exceptions per-model so one failure doesn't
     kill the rest.
 """
+
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, math, time, csv, traceback, gc
 from pathlib import Path
 from datetime import datetime
@@ -23,7 +28,7 @@ import torch
 from datasets import load_dataset
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-OUT = Path('/home/user1-gpu/agi-extensions/paper7.1')
+OUT = Path(f"{_REPO}/paper7.1")
 LOG = OUT / 'run.log'
 def log(msg):
     line = f"[{datetime.now().isoformat(timespec='seconds')}] {msg}"

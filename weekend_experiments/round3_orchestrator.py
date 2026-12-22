@@ -15,6 +15,10 @@ Track A (GPU, sequential): Exp 1→2→3→4→5→6→8
 Track B (CPU, parallel): Exp 7, Exp 9
 """
 
+from pathlib import Path as _Path
+
+_REPO = str(_Path(__file__).resolve().parents[1])  # root of this repository
+
 import os, sys, time, math, csv, json, subprocess, traceback, threading
 import numpy as np
 import torch
@@ -23,8 +27,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast, GradScaler
 from torch.utils.data import Dataset, DataLoader
 
-REPO = "/home/user1-gpu/agi-extensions"
-BASE = "/home/user1-gpu/agi-extensions/weekend_experiments"
+REPO = _REPO
+BASE = f"{_REPO}/weekend_experiments"
 
 def log(msg, logfile=f"{BASE}/round3.log"):
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
