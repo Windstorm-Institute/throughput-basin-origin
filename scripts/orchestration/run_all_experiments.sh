@@ -6,7 +6,7 @@
 
 set -e  # Exit on error
 
-BASEDIR="/home/user1-gpu/agi-extensions"
+BASEDIR="$(cd "$(dirname "$0")/../.." && pwd)"  # the repository root
 LOGDIR="$BASEDIR/logs"
 
 mkdir -p "$LOGDIR"

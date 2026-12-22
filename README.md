@@ -71,8 +71,8 @@ After 14.5 hours of autonomous experimental execution across 4 major experiments
 throughput-basin-origin/
 ├── exp-1/          # Synthetic Data Training (THE CRITICAL TEST)
 │   ├── code/       # Corpus generation, training, evaluation
-│   ├── corpora/    # SYN-2, SYN-4, SYN-8, SYN-12 (controlled entropy)
-│   ├── models/     # Trained GPT-2 models (92M params each)
+│   ├── corpora/    # SYN-2, SYN-4, SYN-8, SYN-12 (controlled entropy; created by the scripts, not shipped)
+│   ├── models/     # Trained GPT-2 models (92M params each; created by the scripts, not shipped)
 │   ├── results/    # Self-eval, cross-corpus evaluation CSVs
 │   └── plots/      # Visualization of results
 │
@@ -87,9 +87,6 @@ throughput-basin-origin/
 ├── exp-6/          # Thermodynamic Energy Survey
 │   ├── code/       # Energy measurement on Nvidia GPU
 │   └── results/    # φ calculations, Landauer comparison
-│
-├── orchestration/  # Autonomous experiment orchestrator
-│   └── logs/       # Execution logs
 │
 ├── paper/                       # Versioned manuscript PDFs (v1.5, v1.6) + markdown sources
 ├── paper7.1/                    # Active follow-up work (R7/R8/cross-arch experiments in progress)
@@ -154,6 +151,8 @@ pip install bitsandbytes accelerate nvidia-ml-py
 
 ### Running Experiments
 
+Run each block from the repository root. The scripts write into their own `exp-N/` folder and replace the results shipped there.
+
 ```bash
 # Experiment 1: Synthetic Data Training
 cd exp-1/code
@@ -178,8 +177,7 @@ python exp6_main.py               # Measure energy efficiency (~1 hour)
 
 ```bash
 # Run all experiments sequentially (14+ hours, autonomous)
-cd orchestration
-python auto_orchestrator.py
+bash scripts/orchestration/run_all_experiments.sh
 ```
 
 ## Results

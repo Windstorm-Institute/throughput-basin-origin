@@ -4,7 +4,7 @@
 # Quickly check progress of all experiments
 ################################################################################
 
-BASEDIR="/home/user1-gpu/agi-extensions"
+BASEDIR="$(cd "$(dirname "$0")/../.." && pwd)"  # the repository root
 
 echo "================================================================================"
 echo "WINDSTORM INSTITUTE PAPER 7 - EXPERIMENT STATUS"

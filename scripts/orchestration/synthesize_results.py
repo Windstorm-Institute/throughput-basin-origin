@@ -12,7 +12,7 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-BASEDIR = Path('/home/user1-gpu/agi-extensions')
+BASEDIR = Path(__file__).resolve().parents[2]  # the repository root
 
 def load_exp3_results():
     """Load Experiment 3 results"""

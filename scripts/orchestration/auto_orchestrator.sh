@@ -4,7 +4,7 @@
 # Monitors running experiments and auto-launches next phases
 ################################################################################
 
-BASEDIR="/home/user1-gpu/agi-extensions"
+BASEDIR="$(cd "$(dirname "$0")/../.." && pwd)"  # the repository root
 LOGDIR="$BASEDIR/logs"
 mkdir -p "$LOGDIR"
 
@@ -112,7 +112,7 @@ while true; do
             log "  - $BASEDIR/exp-6/results/"
             log ""
             log "Next step: Run synthesis"
-            log "  python3 $BASEDIR/synthesize_results.py"
+            log "  python3 $BASEDIR/scripts/orchestration/synthesize_results.py"
             log ""
 
             # Create completion marker
