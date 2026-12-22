@@ -6,6 +6,8 @@ Grant Lavell Whitmer III · Windstorm Labs, The Windstorm Institute · Fort Ann,
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+**Website article**: [windstorminstitute.org/articles/throughput-basin-origin](https://windstorminstitute.org/articles/throughput-basin-origin)
+
 ## Overview
 
 This repository contains the complete experimental suite for **Paper 7: The Throughput Basin Origin**, which definitively answers whether the observed convergence to τ ≈ 3-6 bits/event in serial decoding systems is driven by DATA, ARCHITECTURE, or PHYSICS.
